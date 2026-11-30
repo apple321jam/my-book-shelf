@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>서재</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <div>
+        <h1>서재</h1>
+      </div>
+      <div class="backup-actions">
+        <button type="button" id="toggleFormBtn" class="btn btn-primary">+ 작품 추가</button>
+        <button type="button" id="exportBtn" class="btn btn-secondary">JSON 내보내기</button>
+        <label for="importInput" class="btn btn-secondary">JSON 불러오기</label>
+        <input type="file" id="importInput" accept=".json" hidden />
+        <button type="button" id="resetBtn" class="btn btn-ghost">초기화</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 작품 추가 / 수정 패널 -->
+    <section id="formPanel" class="panel" hidden>
+      <h2 id="formTitle">새 작품 등록</h2>
+      <form id="bookForm" class="book-form">
+        <input type="hidden" id="bookId" />
+
+        <div class="form-layout">
+          <!-- 표지 미리보기 영역 -->
+          <div class="cover-editor">
+            <div class="cover-preview-box" id="coverPreviewBox">
+              <img id="coverPreviewImg" alt="표지 미리보기" hidden />
+              <span id="coverPlaceholder">표지 없음</span>
+            </div>
+            <label class="btn btn-secondary file-btn">
+              이미지 파일 선택
+              <input type="file" id="coverFileInput" accept="image/*" hidden />
+            </label>
+            <button type="button" id="clearCoverBtn" class="btn btn-ghost btn-sm">표지 지우기</button>
+          </div>
+
+          <!-- 텍스트 정보 입력 영역 -->
+          <div class="form-grid">
+            <label>
+              <span>작품명 *</span>
+              <input type="text" id="title" placeholder="작품 제목 입력" required />
+            </label>
+            <label>
+              <span>작가</span>
+              <input type="text" id="author" placeholder="작가명" />
+            </label>
+            <label>
+              <span>유형</span>
+              <select id="type">
+                <option value="웹소설">웹소설</option>
+                <option value="웹툰">웹툰</option>
+              </select>
+            </label>
+            <label>
+              <span>플랫폼</span>
+              <select id="platform">
+                <option value="리디">리디</option>
+                <option value="카카오페이지">카카오페이지</option>
+              </select>
+            </label>
+            <label class="span-2">
+              <span>독서 상태</span>
+              <select id="status">
+               <option value="ALL">전체 상태</option>
+               <option value="읽는 중">읽는 중</option>
+               <option value="완독">완독</option>
+               <option value="미열람">미열람</option>
+               <option value="정주행">정주행</option>
+               <option value="휴식">휴식</option>
+               <option value="하차">하차</option>
+              </select>
+            </label>
+            <label class="span-2">
+              <span>최근 열람일</span>
+              <input type="date" id="lastRead" />
+            </label>
+            <label class="span-2">
+              <span>표지 이미지 URL (또는 로컬 경로: images/cover.jpg)</span>
+              <input type="text" id="coverUrl" placeholder="https://... 또는 위에서 파일 선택" />
+            </label>
+            <label class="span-2">
+              <span>작품 페이지 URL</span>
+              <input type="url" id="url" placeholder="https://ridibooks.com/books/..." />
+            </label>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" id="submitBtn" class="btn btn-primary">서재에 저장</button>
+          <button type="button" id="cancelBtn" class="btn btn-ghost">닫기</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- 검색 및 필터 -->
+    <section class="toolbar">
+      <input type="search" id="searchInput" placeholder="작품명, 작가 검색..." />
+      <select id="typeFilter">
+        <option value="ALL">전체 유형</option>
+        <option value="웹소설">웹소설</option>
+        <option value="웹툰">웹툰</option>
+      </select>
+      <select id="platformFilter">
+        <option value="ALL">전체 플랫폼</option>
+        <option value="리디">리디</option>
+        <option value="카카오페이지">카카오페이지</option>
+      </select>
+      <select id="statusFilter">
+        <option value="ALL">전체 상태</option>
+        <option value="읽는 중">읽는 중</option>
+        <option value="완독">완독</option>
+        <option value="미열람">미열람</option>
+        <option value="정주행">정주행</option>
+        <option value="휴식">휴식</option>
+        <option value="하차">하차</option>
+      </select>
+    </section>
+
+    <div class="count-bar">
+      총 <strong id="bookCount">0</strong>작품
+    </div>
+
+    <!-- 서재 목록 -->
+    <section id="bookList" class="book-list"></section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
